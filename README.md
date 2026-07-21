@@ -48,4 +48,4 @@ sportzone/
 
 ## 👨‍💻 Autor
 
-**Juan Elejalde** — Proyecto de portafolio · Plan QA Automation / Frontend Junior · Semana 2-3
+**Juan Elejalde** — Proyecto de portafolio · Plan QA Automation / Frontend Junior 
