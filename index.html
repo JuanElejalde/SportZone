@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SportZone — by Juan Elejalde</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">SPORTZONE</div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" id="tab-football" onclick="showTab('football')">⚽ Premier League</button>
+      <button class="nav-tab" id="tab-games" onclick="showTab('games')">🎮 Videojuegos</button>
+    </div>
+    <div class="nav-badge" id="live-badge">LIVE</div>
+  </nav>
+
+  <div class="layout">
+
+    <!-- MAIN -->
+    <div class="main">
+
+      <!-- FOOTBALL SECTION -->
+      <section id="section-football">
+        <div class="section-header">
+          <div class="section-title">
+            <div class="live-dot"></div>
+            Tabla de Posiciones
+          </div>
+          <div class="section-sub">Premier League · 2024/25</div>
+        </div>
+
+        <div class="standings-card">
+          <div class="league-header">
+            <div class="league-badge">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div>
+            <div>
+              <div class="league-name">Premier League</div>
+              <div class="league-season">2024 / 2025</div>
+            </div>
+          </div>
+
+          <div class="standings-table">
+            <div class="standings-head">
+              <span>#</span>
+              <span>Club</span>
+              <span>PJ</span>
+              <span>G</span>
+              <span>E</span>
+              <span>P</span>
+              <span>GD</span>
+              <span>Pts</span>
+            </div>
+            <div id="standings-body">
+              <div class="loading-row">⏳ Cargando tabla...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRÓXIMOS PARTIDOS -->
+        <div class="section-header">
+          <div class="section-title">📅 Próximos Partidos</div>
+          <div class="section-sub">Premier League</div>
+        </div>
+        <div id="fixtures-container" class="fixtures-grid">
+          <div class="loading-row">⏳ Cargando partidos...</div>
+        </div>
+      </section>
+
+      <!-- GAMES SECTION -->
+      <section id="section-games" class="hidden">
+        <div class="section-header">
+          <div class="section-title">🎮 Explorar Videojuegos</div>
+          <div class="section-sub">Powered by RAWG API</div>
+        </div>
+
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="game-input" placeholder="Busca un videojuego..." autocomplete="off">
+          <button class="search-btn" onclick="searchGames()">Buscar</button>
+        </div>
+
+        <div class="games-filter">
+          <span class="filter-chip active" onclick="filterGames(this, '')">Todos</span>
+          <span class="filter-chip" onclick="filterGames(this, 'action')">Acción</span>
+          <span class="filter-chip" onclick="filterGames(this, 'sports')">Deportes</span>
+          <span class="filter-chip" onclick="filterGames(this, 'rpg')">RPG</span>
+          <span class="filter-chip" onclick="filterGames(this, 'shooter')">Shooter</span>
+        </div>
+
+        <div id="games-grid" class="games-grid">
+          <div class="loading-row" style="grid-column:1/-1">⏳ Cargando juegos...</div>
+        </div>
+
+        <!-- GAME DETAIL MODAL -->
+        <div id="game-modal" class="modal hidden">
+          <div class="modal-overlay" onclick="closeModal()"></div>
+          <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div id="modal-body"></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <!-- PARTIDO EN VIVO / PRÓXIMO -->
+      <div class="sidebar-section">
+        <div class="section-title" style="font-size:15px;margin-bottom:12px">
+          <div class="live-dot"></div> En Vivo / Hoy
+        </div>
+        <div id="live-matches">
+          <div class="loading-row">⏳ Cargando...</div>
+        </div>
+      </div>
+
+      <!-- GOLEADORES -->
+      <div class="sidebar-section">
+        <div class="section-title" style="font-size:15px;margin-bottom:12px">🥇 Goleadores</div>
+        <div id="scorers-list">
+          <div class="loading-row">⏳ Cargando...</div>
+        </div>
+      </div>
+
+      <!-- STATS -->
+      <div class="sidebar-section">
+        <div class="section-title" style="font-size:15px;margin-bottom:12px">📊 Stats de la Liga</div>
+        <div class="stats-box" id="league-stats">
+          <div class="loading-row">⏳ Cargando...</div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="sidebar-footer">
+        <span>SportZone</span> · by Juan Elejalde<br>
+        <span class="footer-sub">Premier League + RAWG API · 2025</span>
+      </div>
+
+    </aside>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
